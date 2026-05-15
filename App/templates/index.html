@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+AI Engine - Plant Disease Detection
+{% endblock pagetitle %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #212529; /* Dark charcoal background */
+        color: #e0e0e0; /* Light grey for general text */
+    }
+    .custom-container {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .design-card {
+        background-color: #2c3034; /* Slightly lighter dark grey for cards */
+        border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle light border */
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3); /* Darker shadow for contrast */
+    }
+    .design-card:hover {
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.5);
+    }
+    .header-text {
+        color: #d83996; /* Vibrant Pink/Magenta accent color remains */
+        font-weight: 700 !important;
+        letter-spacing: 1px;
+    }
+    /* Custom button style for the file chooser */
+    .custom-file-label-btn {
+        background-image: linear-gradient(135deg, #ff4d4d, #d83996); /* Gradient from red to magenta */
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        display: inline-block;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .custom-file-label-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    /* Submit button style */
+    .btn-submit {
+        background-color: #28a745; /* Green color for submit */
+        border-color: #28a745;
+        color: white;
+        font-weight: 600;
+        padding: 10px 30px;
+        border-radius: 0.5rem;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .btn-submit:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+        color: white;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    .upload-box {
+        border: 2px dashed #495057; /* Darker dashed border for upload area */
+        background-color: #343a40; /* Slightly different dark background for upload box */
+        border-radius: 1rem;
+        padding: 40px 20px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    #file-chosen {
+        display: block;
+        margin-top: 10px;
+        font-style: italic;
+        color: #adb5bd !important; /* Lighter grey for file chosen text */
+    }
+    /* Adjust text colors within cards for dark theme */
+    .design-card h5, .design-card h6 {
+        color: #f8f9fa !important; /* White for headings */
+    }
+    .design-card p {
+        color: #ced4da !important; /* Lighter grey for body text */
+    }
+
+</style>
+
+<div class="custom-container container">
+    <div class="row mb-5 text-center">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="display-4 header-text" style="padding-top: 2%;">
+                <i class="fas fa-leaf"></i>Plant Disease Detection AI
+            </h1>
+            <p class="lead text-light">Leverage the power of Artificial Intelligence for early and accurate diagnosis.</p>
+        </div>
+    </div>
+    <div class="row ">
+        <div class="col mx-auto col-sm-12 col-md-6 col-lg-6 mb-4">
+            <div class="p-5 design-card" style="height: 100%;">
+                <h5 class="mb-4 text-white">🌱 Why Detect Plant Disease?</h5>
+                <p class="text-light">
+                    Plant diseases significantly impact species' growth and yield. Early and accurate diagnosis is crucial—it is one of the most vital aspects of a plant pathologist's training.
+                </p>
+                <p class="text-light">
+                    Without proper identification of the disease and the disease-causing agent, control measures can be a significant waste of time and money, potentially leading to further crop losses.
+                </p>
+                <p class="text-light">
+                    AI aims to bridge research gaps by offering greater transparency, allowing for the detection of diseases even before clear symptoms appear, ensuring timely intervention.
+                </p>
+            </div>
+        </div>
+
+        <div class="col mx-auto col-sm-12 col-md-6 col-lg-6 mb-4">
+            <div class="p-5 design-card" style="height: 100%;">
+                <h6 class="text-center mb-4 text-light">
+                    Simply upload an image of your plant's leaf to see the magic of AI.
+                </h6>
+                
+                <form action="/submit" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="upload-box custom-file overflow-hidden mb-4">
+                        <input type="file" id="actual-btn" hidden name="file" accept="image/*" />
+                        <label for="actual-btn" class="custom-file-label-btn">
+                            <i class="fas fa-upload"></i> Choose Leaf Image
+                        </label>
+                        <span id="file-chosen">No file chosen</span>
+                    </div>
+
+                    <center>
+                        <a class="mx-2"><button type="submit" class="btn btn-submit">Analyze Image</button></a>
+                    </center>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const actualBtn = document.getElementById('actual-btn');
+    const fileChosen = document.getElementById('file-chosen');
+
+    actualBtn.addEventListener('change', function () {
+        if (this.files && this.files.length > 0) {
+            fileChosen.textContent = this.files[0].name;
+            fileChosen.style.color = '#f8f9fa'; /* White text for chosen file in dark mode */
+        } else {
+            fileChosen.textContent = 'No file chosen';
+            fileChosen.style.color = '#adb5bd'; /* Lighter grey for no file chosen */
+        }
+    });
+</script>
+
+{% endblock body %}

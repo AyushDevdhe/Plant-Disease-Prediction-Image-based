@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detector - Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            /* Dark Theme Colors */
+            --background-dark: #121212; /* Very dark background */
+            --card-dark: #1e1e1e; /* Slightly lighter dark for cards */
+            --text-light: #e0e0e0;
+            --text-muted-dark: #a0a0a0;
+
+            /* Accent Colors (Kept from original for vibrancy) */
+            --primary-gradient: linear-gradient(135deg, #7b4397, #dc2430); /* Darker, richer purple-red gradient */
+            --accent-purple: #bb86fc; /* Lighter purple accent */
+            --accent-red: #cf6679; /* Soft red for danger */
+            --success-gradient: linear-gradient(90deg, #6ab04c, #8bc34a); /* Brighter green for success */
+            --info-color: #03dac6; /* Cyan for contrast/confidence */
+            --button-gradient: linear-gradient(90deg, #7b6cf6, #9c27b0);
+        }
+
+        body {
+            background: var(--background-dark);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: var(--card-dark);
+            border-radius: 25px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5); /* Stronger shadow for depth */
+            padding: 50px 40px;
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.7s ease-in-out;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05); /* Subtle border */
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+        }
+
+        h2.title {
+            font-weight: 700;
+            color: var(--accent-purple); /* Using the purple accent */
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .status-badge {
+            background: var(--success-gradient);
+            color: var(--background-dark); /* Dark text on bright badge */
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(139, 195, 74, 0.4);
+        }
+
+        .disease-box {
+            background: #2a1b1b; /* Dark red/maroon background for danger */
+            border-left: 8px solid var(--accent-red);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .disease-box:hover {
+            background: #332121;
+            transform: scale(1.01);
+        }
+
+        .disease-box h5 {
+            font-weight: 500;
+            color: var(--text-muted-dark);
+            margin-bottom: 5px;
+        }
+        
+        .disease-box strong {
+            color: var(--accent-red); /* Soft red for the disease name */
+            font-size: 1.5rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .confidence-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted-dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .confidence {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--info-color); /* Cyan color for high contrast */
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .supplement-box {
+            background: #202b20; /* Dark green background for supplements */
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(139, 195, 74, 0.2);
+        }
+
+        .supplement-box h6 {
+            color: var(--success-gradient); /* Use a light green shade */
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .supplement-box div { /* Targeting the content of the supplement */
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .btn-buy {
+            display: inline-flex; /* Use flex for potential icon alignment */
+            align-items: center;
+            gap: 5px;
+            margin-top: 12px;
+            margin-right: 10px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: var(--background-dark); /* Dark text for better contrast on bright buttons */
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        /* NOTE: Keeping original colors for brand consistency on buy buttons */
+        .btn-amazon { background: linear-gradient(90deg, #FF9900, #f57c00); color: white; }
+        .btn-bighaat { background: linear-gradient(90deg, #4CAF50, #388E3C); }
+        .btn-agrostar { background: linear-gradient(90deg, #2196F3, #1976D2); }
+
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .note {
+            background-color: #212121; /* Darker note background */
+            border-left: 6px solid var(--info-color);
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .note strong {
+            color: var(--info-color);
+        }
+
+        .btn-upload {
+            margin-top: 35px;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 36px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(156,39,176,0.5);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-upload:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, #6a5ae0, #8e24aa);
+            box-shadow: 0 8px 25px rgba(156,39,176,0.6);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted-dark);
+            opacity: 0.8;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Media query for smaller screens */
+        @media (max-width: 576px) {
+            .result-card {
+                padding: 30px 20px;
+            }
+            h2.title {
+                font-size: 1.8rem;
+            }
+            .disease-box strong, .confidence {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="result-card">
+    <div class="status-badge"><i class="fas fa-check-circle"></i> Analysis Complete</div>
+    <h2 class="title"><i class="fas fa-seedling"></i> Detection Result</h2>
+
+{% if prediction %}
+    <div class="disease-box">
+        <h5><i class="fas fa-bug"></i> Detected Condition:</h5>
+        <p><strong>{{ prediction }}</strong></p>
+    </div>
+
+    <p class="confidence-label">Confidence Score:</p>
+    <p class="confidence">{{ confidence }}</p>
+
+    {% if supplement %}
+    <div class="supplement-box">
+        <h6><i class="fas fa-flask"></i> Recommended Supplement:</h6>
+        <div>{{ supplement | safe }}</div>
+        </div>
+    {% endif %}
+
+    <div class="note">
+        <strong><i class="fas fa-info-circle"></i> Note:</strong> This is an AI-based prediction. For accurate diagnosis and treatment, please consult with a local agricultural expert or plant pathologist.
+    </div>
+
+    <a href="/" class="btn btn-upload"><i class="fas fa-upload"></i> Upload Another Image</a>
+{% endif %}
+
+</div>
+
+<footer>
+    <i class="far fa-copyright"></i> 2025 Plant Disease Detector. Powered by Advanced AI.
+</footer>
+
+</body>
+</html>

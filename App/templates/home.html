@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+Plant Disease Detection
+{% endblock pagetitle %}
+
+{% block body %}
+<style>
+    /* ---------------- Dark Theme Variables ---------------- */
+    :root {
+        --background-dark: #121212; /* Very dark background */
+        --card-dark: #1e1e1e;      /* Slightly lighter dark for containers */
+        --text-light: #e0e0e0;
+        --text-accent: #ff4d4d; /* Bright red/pink accent */
+        --button-gradient: linear-gradient(270deg, #ff914d, #ff3131); /* Orange to Red */
+    }
+
+    body {
+        background-color: var(--background-dark);
+        font-family: 'Poppins', sans-serif;
+        color: var(--text-light);
+        overflow-x: hidden;
+    }
+
+    /* ---------------- Header Styling ---------------- */
+    .header-section {
+        padding-top: 10vh; /* Use viewport units for better spacing */
+        padding-bottom: 5vh;
+    }
+
+    .main-title {
+        font-weight: 700 !important;
+        color: var(--text-light) !important; /* Title is white/light for main focus */
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .lead-text {
+        font-weight: 400;
+        color: var(--text-muted-dark); /* Subtle grey for subtitle */
+        font-size: 1.1rem !important;
+        margin-top: 10px;
+    }
+    
+    /* ---------------- Start Button Styling ---------------- */
+    .start-button {
+        background-image: var(--button-gradient);
+        padding: 15px 50px; /* Increased padding */
+        border-radius: 50px;
+        border: none;
+        box-shadow: 0 8px 25px rgba(255, 49, 49, 0.4); /* Stronger red shadow */
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-decoration: none; /* Ensure no underline */
+        display: inline-block;
+    }
+
+    .start-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 30px rgba(255, 49, 49, 0.6);
+        opacity: 0.95;
+    }
+
+    .button-text {
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        font-size: 22px;
+    }
+    
+    /* ---------------- Image Grid Styling ---------------- */
+    .image-grid-container {
+        margin-top: 60px;
+        margin-bottom: 60px;
+    }
+
+    .image-wrapper {
+        background: var(--card-dark);
+        border-radius: 15px;
+        padding: 20px; /* Increased padding for image box */
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05); /* Subtle light border */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%; /* Ensure uniform height within column */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+    }
+    
+    .image-wrapper:hover {
+        transform: translateY(-5px); /* Lift effect on hover */
+        box-shadow: 0 10px 30px rgba(255, 49, 49, 0.2); /* Slight red glow on hover */
+    }
+
+    .image-wrapper img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px; /* Slight radius on the image itself */
+        opacity: 0.9;
+    }
+    
+    /* Ensure columns have margin bottom on small screens */
+    .col-3 {
+        margin-bottom: 20px;
+    }
+    
+    /* Use for mobile view to stack images better if needed */
+    @media (max-width: 992px) {
+        .col-3 {
+            flex: 0 0 50%; /* Make it 2 images per row on tablets/small laptops */
+            max-width: 50%;
+        }
+    }
+    @media (max-width: 576px) {
+        .col-3 {
+            flex: 0 0 100%; /* Make it 1 image per row on phones */
+            max-width: 100%;
+        }
+        .header-section {
+            padding-top: 5vh;
+        }
+    }
+    
+</style>
+
+<div class="row mb-5 text-center header-section">
+    <div class="col-lg-10 mx-auto">
+        <h3 class="display-5 main-title" style="color: var(--text-accent);">
+            <i class="fas fa-leaf"></i> <b>PLANT DISEASE DETECTION AI</b>
+        </h3>
+        <p class="lead lead-text">
+            This **AI Engine** will help to detect diseases from the leaves of the fruits and vegetables shown below.
+        </p>
+    </div>
+</div>
+
+<center>
+    <a href="/index" class="start-button">
+        <span class="button-text"><i class="fas fa-magic"></i> Start Detection</span>
+    </a>
+</center>
+
+<div class="container image-grid-container">
+    <div class="row d-flex justify-content-center">
+        
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="image-wrapper">
+                <img src="../static/uploads/2.png" alt="Example Plant 1" srcset="">
+            </div>
+        </div>
+        
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="image-wrapper">
+                <img src="../static/uploads/3.png" alt="Example Plant 2" srcset="">
+            </div>
+        </div>
+        
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="image-wrapper">
+                <img src="../static/uploads/4.png" alt="Example Plant 3" srcset="">
+            </div>
+        </div>
+        
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="image-wrapper">
+                <img src="../static/uploads/5.png" alt="Example Plant 4" srcset="">
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+
+{% endblock body %}

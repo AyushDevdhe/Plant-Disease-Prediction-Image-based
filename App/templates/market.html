@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatment Marketplace - Plant Disease Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* ---------------- Dark Theme Variables ---------------- */
+        :root {
+            --background-dark: #121212; /* Very dark background */
+            --card-dark: #1e1e1e;      /* Slightly lighter dark for containers */
+            --text-light: #e0e0e0;
+            --text-muted-dark: #a0a0a0;
+            --accent-green: #48bb78; /* Original Success Green */
+            --accent-purple: #9c27b0; /* Consistent purple accent from previous pages */
+            --nav-gradient: linear-gradient(135deg, #4c4c77 0%, #604085 100%); /* Adjusted darker gradient */
+            --highlight-gradient: linear-gradient(90deg, #48bb78, #38a169);
+            --amazon-color: #ff9900;
+            --flipkart-color: #2874f0;
+            --google-color: #34a853;
+        }
+
+        body {
+            background-color: var(--background-dark);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+        }
+
+        /* ---------------- Navigation Styling (Dark) ---------------- */
+        nav {
+            background: var(--nav-gradient) !important;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5) !important;
+        }
+        
+        nav a {
+            color: var(--text-light) !important;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+        
+        nav a:hover {
+            opacity: 1;
+        }
+
+        /* ---------------- Main Container ---------------- */
+        .market-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* ---------------- Disease Header (Dark) ---------------- */
+        .disease-header {
+            background: var(--card-dark);
+            color: var(--text-light);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .disease-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+            color: var(--accent-green); /* Disease name highlighted in green */
+            font-weight: 700;
+        }
+
+        .disease-header p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: var(--text-muted-dark);
+            opacity: 1;
+        }
+
+        /* ---------------- Treatments Section (Dark) ---------------- */
+        .treatments-section {
+            background: var(--card-dark);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .treatments-section h2 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--accent-purple); /* Using purple accent */
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .treatment-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .treatment-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #2a2a2a; /* Darker background for list items */
+            border-left: 4px solid var(--accent-green);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .treatment-list li:hover {
+            background: #333333;
+            transform: translateX(5px);
+        }
+
+        .treatment-list li:before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        /* ---------------- Product Grid (Dark) ---------------- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: #2a2a2a; /* Dark background for product card */
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 2px solid #3d3d3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-color: var(--accent-green);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--highlight-gradient);
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .product-type {
+            display: inline-block;
+            background: #38423d; /* Darker shade of green background */
+            color: var(--accent-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .buy-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .buy-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.95em;
+            color: white; /* Ensure button text is white for contrast on colored buttons */
+        }
+
+        /* Button Colors (Kept vibrant for brand recognition) */
+        .amazon-btn { background: var(--amazon-color); }
+        .flipkart-btn { background: var(--flipkart-color); }
+        .google-btn { background: var(--google-color); }
+
+        .buy-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03); /* Slightly reduced scale to match the card effect */
+        }
+
+        /* ---------------- No Disease Message (Dark) ---------------- */
+        .no-disease-message {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--card-dark);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .no-disease-message h2 {
+            color: var(--accent-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .no-disease-message p {
+            color: var(--text-muted-dark);
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .detect-btn {
+            display: inline-block;
+            background: var(--nav-gradient); /* Reusing the dark accent gradient */
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .detect-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* ---------------- General Products Section (Dark) ---------------- */
+        .general-products-section {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* ---------------- Footer (Dark) ---------------- */
+        footer {
+            background: #0d0d0d !important; /* Extremely dark footer */
+            color: var(--text-muted-dark);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* ---------------- Media Queries ---------------- */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .disease-header h1 {
+                font-size: 1.8em;
+            }
+            
+            .buy-buttons {
+                flex-direction: row; /* Keep row layout on smaller screens if possible */
+                flex-wrap: wrap; /* Wrap if they don't fit */
+            }
+            
+            .buy-btn {
+                flex: 1 1 45%; /* Allow wrapping */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <a href="/" style="text-decoration: none; font-size: 1.5em; font-weight: bold;">
+                🌿 Plant Disease Detector
+            </a>
+            <div style="display: flex; gap: 30px;">
+                <a href="/" style="text-decoration: none; font-weight: 500;">Home</a>
+                <a href="/index" style="text-decoration: none; font-weight: 500;">AI Engine</a>
+                <a href="/market" style="text-decoration: none; font-weight: 500; border-bottom: 2px solid var(--accent-green); color: var(--accent-green) !important;">Supplements</a>
+                <a href="/contact" style="text-decoration: none; font-weight: 500;">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="market-container">
+        {% if treatment_info %}
+            <div class="disease-header">
+                <h1><i class="fas fa-microscope"></i> {{ treatment_info.disease_name }}</h1>
+                <p>{{ treatment_info.description }}</p>
+            </div>
+
+            <div class="treatments-section">
+                <h2><i class="fas fa-hand-holding-medical"></i> Recommended Treatments</h2>
+                <ul class="treatment-list">
+                    {% for treatment in treatment_info.treatments %}
+                    <li>{{ treatment }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="treatments-section">
+                <h2><i class="fas fa-shopping-cart"></i> Recommended Products & Supplements</h2>
+                <div class="products-grid">
+                    {% for product in treatment_info.products %}
+                    <div class="product-card">
+                        <div class="product-name">{{ product.name }}</div>
+                        <span class="product-type">{{ product.type }}</span>
+                        
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k={{ product.search }}" 
+                                target="_blank" 
+                                class="buy-btn amazon-btn">
+                                <i class="fab fa-amazon"></i> Amazon
+                            </a>
+                            <a href="https://www.flipkart.com/search?q={{ product.search }}" 
+                                target="_blank" 
+                                class="buy-btn flipkart-btn">
+                                <i class="fas fa-truck-fast"></i> Flipkart
+                            </a>
+                            <a href="https://www.google.com/search?q=buy+{{ product.search }}" 
+                                target="_blank" 
+                                class="buy-btn google-btn">
+                                <i class="fas fa-search"></i> Search
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        {% else %}
+            <div class="no-disease-message">
+                <h2><i class="fas fa-seedling"></i> Supplements & Fertilizer Marketplace</h2>
+                <p>Upload a plant image to get **personalized** treatment recommendations!</p>
+                <a href="/index" class="detect-btn"><i class="fas fa-camera"></i> Detect Disease Now</a>
+            </div>
+
+            <div class="general-products-section">
+                <h2 class="section-title">Popular Plant Care Products</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-name">All-Purpose Fungicide</div>
+                        <span class="product-type">General Treatment</span>
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k=all+purpose+fungicide" target="_blank" class="buy-btn amazon-btn"><i class="fab fa-amazon"></i> Amazon</a>
+                            <a href="https://www.flipkart.com/search?q=fungicide" target="_blank" class="buy-btn flipkart-btn"><i class="fas fa-truck-fast"></i> Flipkart</a>
+                            <a href="https://www.google.com/search?q=buy+fungicide" target="_blank" class="buy-btn google-btn"><i class="fas fa-search"></i> Search</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-name">Organic Neem Oil</div>
+                        <span class="product-type">Organic Pesticide</span>
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k=organic+neem+oil+spray" target="_blank" class="buy-btn amazon-btn"><i class="fab fa-amazon"></i> Amazon</a>
+                            <a href="https://www.flipkart.com/search?q=neem+oil" target="_blank" class="buy-btn flipkart-btn"><i class="fas fa-truck-fast"></i> Flipkart</a>
+                            <a href="https://www.google.com/search?q=buy+neem+oil" target="_blank" class="buy-btn google-btn"><i class="fas fa-search"></i> Search</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-name">NPK Fertilizer</div>
+                        <span class="product-type">Plant Nutrition</span>
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k=NPK+fertilizer" target="_blank" class="buy-btn amazon-btn"><i class="fab fa-amazon"></i> Amazon</a>
+                            <a href="https://www.flipkart.com/search?q=NPK+fertilizer" target="_blank" class="buy-btn flipkart-btn"><i class="fas fa-truck-fast"></i> Flipkart</a>
+                            <a href="https://www.google.com/search?q=buy+NPK+fertilizer" target="_blank" class="buy-btn google-btn"><i class="fas fa-search"></i> Search</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-name">Garden Sprayer</div>
+                        <span class="product-type">Equipment</span>
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k=garden+pressure+sprayer" target="_blank" class="buy-btn amazon-btn"><i class="fab fa-amazon"></i> Amazon</a>
+                            <a href="https://www.flipkart.com/search?q=garden+sprayer" target="_blank" class="buy-btn flipkart-btn"><i class="fas fa-truck-fast"></i> Flipkart</a>
+                            <a href="https://www.google.com/search?q=buy+garden+sprayer" target="_blank" class="buy-btn google-btn"><i class="fas fa-search"></i> Search</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-name">Copper Fungicide</div>
+                        <span class="product-type">Preventive Treatment</span>
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k=copper+fungicide" target="_blank" class="buy-btn amazon-btn"><i class="fab fa-amazon"></i> Amazon</a>
+                            <a href="https://www.flipkart.com/search?q=copper+fungicide" target="_blank" class="buy-btn flipkart-btn"><i class="fas fa-truck-fast"></i> Flipkart</a>
+                            <a href="https://www.google.com/search?q=buy+copper+fungicide" target="_blank" class="buy-btn google-btn"><i class="fas fa-search"></i> Search</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-name">Organic Compost</div>
+                        <span class="product-type">Soil Amendment</span>
+                        <div class="buy-buttons">
+                            <a href="https://www.amazon.in/s?k=organic+compost" target="_blank" class="buy-btn amazon-btn"><i class="fab fa-amazon"></i> Amazon</a>
+                            <a href="https://www.flipkart.com/search?q=organic+compost" target="_blank" class="buy-btn flipkart-btn"><i class="fas fa-truck-fast"></i> Flipkart</a>
+                            <a href="https://www.google.com/search?q=buy+organic+compost" target="_blank" class="buy-btn google-btn"><i class="fas fa-search"></i> Search</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Plant Disease Detector. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">
+            Disclaimer: Product recommendations are for informational purposes. Always consult agricultural experts before treatment.
+        </p>
+    </footer>
+</body>
+</html>
